@@ -1,0 +1,33 @@
+# --- Python---
+__pycache__/
+*.py[cod]
+*$py.class
+
+venv/
+.env/
+.venv/
+
+# Image
+img/*
+!img/.gitkeep
+
+# Cache
+*.log
+*.tmp
+*.swp
+*.swo
+*.DS_Store
+
+# --- Detectron2 / trening ---
+output_my_objects/
+*.pth
+
+# TensorBoard
+events.out.tfevents.*
+runs/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.iml
+.ipynb_checkpoints/
