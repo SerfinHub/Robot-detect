@@ -21,16 +21,16 @@ from detectron2.engine import DefaultTrainer
 from detectron2.utils.events import TensorboardXWriter
 
 
-CSV_PATH = "labels.csv"
-IMAGES_ROOT = "./img"
+CSV_PATH = "/home/pietrek/Downloads/detectron-training-data/labels_my-project-name_2025-12-12-01-02-58.csv"
+IMAGES_ROOT = "/home/pietrek/Downloads/detectron-training-data/lebeled"
 
 DATASET_TRAIN = "my_objects_train"
 DATASET_VAL = "my_objects_val"
 
-OUTPUT_DIR = "./output_my_objects"
+OUTPUT_DIR = "/home/pietrek/Downloads/detectron-training-data/output"
 
 VAL_SPLIT = 0.2          # 20% obrazów na walidację
-FORCE_CPU = True
+FORCE_CPU = False
 
 
 def load_csv_annotations(csv_path: str, images_root: str) -> Tuple[List[Dict], List[str]]:
@@ -144,15 +144,15 @@ def setup_cfg(num_classes: int):
     cfg.MODEL.WEIGHTS = model_zoo.get_checkpoint_url(
         "COCO-Detection/retinanet_R_50_FPN_1x.yaml"
     )
-    cfg.SOLVER.IMS_PER_BATCH = 1
+    cfg.SOLVER.IMS_PER_BATCH = 4
     cfg.SOLVER.BASE_LR = 0.00025
-    cfg.SOLVER.MAX_ITER = 2000
+    cfg.SOLVER.MAX_ITER = 1000
     cfg.SOLVER.STEPS = []
-    cfg.SOLVER.CHECKPOINT_PERIOD = 500
+    cfg.SOLVER.CHECKPOINT_PERIOD = 20
     cfg.MODEL.RETINANET.NUM_CLASSES = num_classes
     cfg.MODEL.RETINANET.SCORE_THRESH_TEST = 0.5
 
-    cfg.TEST.EVAL_PERIOD = 500
+    cfg.TEST.EVAL_PERIOD = 20
 
     if FORCE_CPU:
         cfg.MODEL.DEVICE = "cpu"
